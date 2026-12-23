@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salavat-ı İksir-i Azam</title>
+<meta name="claude:search" content="Salavat-ı İksir-i Azam (Qırmızı İksir) kart-kart oxunur: ərəbcə, latın hərfləri ilə oxunuş və Azərbaycanca məna. Toxunduqca kart yuxarı gedir, növbətisi gəlir, qırmızı iksir ekranı doldurur. Avtomatik oxuma, sürət seçimi və qaldığı yeri yadda saxlama var. Salavat, dua, zikr oxuyucusu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Gentium+Book+Plus:wght@400;700&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#35080f;--sea:#9c1129;--ink:#fff;--soft:#ffd9cf;--line:rgba(255,255,255,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#sea{position:fixed;inset:0;transform:translateY(94%);transition:transform 1s cubic-bezier(.3,.8,.3,1);pointer-events:none;background:var(--sea)}
+#sea svg{position:absolute;bottom:calc(100% - 1px);left:0;width:200%;height:22px;fill:var(--sea);animation:w 9s linear infinite}
+@keyframes w{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sea"><svg viewBox="0 0 1600 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11Q100-9 200 11T400 11T600 11T800 11T1000 11T1200 11T1400 11T1600 11V22H0Z"/></svg></div>
+
+<style>
+#start{position:relative;height:100dvh;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#start svg{height:min(38vh,300px);flex:none}
+h1{font:700 clamp(32px,9vw,48px)/1.08 "Gentium Book Plus",Georgia,serif;margin:0;text-wrap:balance}
+#start p{margin:0;max-width:34ch;color:var(--soft)}
+.go{background:#fff;color:#7d0c20;border:0;font-weight:600;min-height:54px;padding:0 28px}
+#start small{font-size:13px;max-width:46ch;color:var(--soft)}
+</style>
+<section id="start">
+  <svg viewBox="0 0 200 260" role="img" aria-label="Qırmızı iksir şüşəsi">
+    <defs><clipPath id="c"><path d="M82 62V98C46 112 26 142 26 174C26 218 58 246 100 246S174 218 174 174C174 142 154 112 118 98V62Z"/></clipPath></defs>
+    <g clip-path="url(#c)"><rect width="200" height="260" fill="#5a0f1c"/><path d="M0 142Q50 126 100 142T200 142V260H0Z" fill="#e0213f"/><path d="M0 158Q50 172 100 158T200 158V260H0Z" fill="#b8142f"/><circle cx="72" cy="196" r="6" fill="#ff8d8d"/><circle cx="118" cy="180" r="4" fill="#ff8d8d"/><circle cx="104" cy="216" r="8" fill="#ff8d8d"/><circle cx="140" cy="206" r="3.5" fill="#ff8d8d"/></g>
+    <path d="M82 62V98C46 112 26 142 26 174C26 218 58 246 100 246S174 218 174 174C174 142 154 112 118 98V62" fill="none" stroke="#ffd9cf" stroke-width="5"/>
+    <path d="M44 168C46 146 58 132 72 124" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <rect x="72" y="50" width="56" height="13" rx="6" fill="#ffd9cf"/><path d="M84 50V26Q84 18 92 18H108Q116 18 116 26V50Z" fill="#c98a6b"/>
+  </svg>
+  <h1>Salavat-ı İksir-i Azam</h1>
+  <p>Digər adı Qırmızı İksir. Oxu, toxun, kart getsin. Hər salavatla iksir bir az da dolur.</p>
+  <button class="go" id="go">Başla</button>
+  <button id="zero" hidden>Əvvəldən başla</button>
+  <small id="info"></small>
+</section>
+
+<style>
+#read{position:relative;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:720px;margin:auto}
+header{padding:12px 16px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font-weight:600}.top span{color:var(--soft);font-variant-numeric:tabular-nums}
+#dots{display:flex;gap:4px;margin-top:10px}
+#dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}#dots i.on{background:#fff}
+#stage{position:relative;overflow:hidden;cursor:pointer;touch-action:pan-y}
+.card{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:14px 20px;text-align:center}
+.card>div{margin:auto 0;width:100%}
+.card.in{animation:in .45s cubic-bezier(.2,.8,.3,1)}
+.card.back{animation:back .4s cubic-bezier(.2,.8,.3,1)}
+.card.out{animation:out .45s ease-in forwards;pointer-events:none}
+@keyframes in{from{transform:translateY(45%);opacity:0}}
+@keyframes back{from{transform:translateY(-45%);opacity:0}}
+@keyframes out{to{transform:translateY(-75%) scale(.92);opacity:0}}
+.ar{font:400 clamp(21px,5.6vw,28px)/1.85 Amiri,"Noto Naskh Arabic",serif;margin:0 0 12px;color:var(--soft)}
+.ar b{color:#fff;font-weight:700}
+.la{font:400 calc(20px*var(--z,1))/1.42 "Gentium Book Plus",Georgia,serif;margin:0;color:var(--soft)}
+.la strong{display:block;font-size:1.5em;line-height:1.25;color:#fff;margin-top:6px;text-wrap:balance}
+.long .la strong{font-size:1.2em;line-height:1.4}
+.auto .la span{opacity:.5;transition:opacity .2s}.auto .la span.r{opacity:1}
+.az{margin:18px auto 0;padding-top:14px;border-top:1px solid var(--line);max-width:38ch;font-size:calc(16px*var(--z,1))}
+.az em{font-style:normal;color:var(--soft);display:block;font-size:.88em}
+.noar .ar{display:none}
+footer{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:10px 16px 16px}
+footer .go{min-height:52px;padding:0 10px}footer button{min-height:52px}
+[aria-pressed=true]{background:rgba(255,255,255,.24);border-color:#fff}
+#menu{position:fixed;inset:0;background:#35080f;overflow:auto;padding:16px}
+#menu>div{max-width:640px;margin:auto;display:grid;gap:10px}
+#menu h2{font:700 24px/1.2 "Gentium Book Plus",Georgia,serif;margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1}
+#list{display:grid;gap:8px}#list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start}
+#list span{color:var(--soft);white-space:nowrap}
+</style>
+<section id="read" hidden>
+  <header><div class="top"><div><b id="sec"></b><br><span id="num"></span></div><button id="open">Menyu</button></div><div id="dots"></div></header>
+  <div id="stage"></div>
+  <footer><button id="prev">Geri</button><button id="auto" aria-pressed="false">Avto</button><button class="go" id="next">Oxudum</button></footer>
+</section>
+<div id="menu" role="dialog" aria-label="Menyu" hidden><div>
+  <button class="go" id="close">Oxumağa qayıt</button>
+  <h2>Avtomatik sürət</h2><div class="row" id="speed"></div>
+  <h2>Görünüş</h2><div class="row"><button id="arab" aria-pressed="true">Ərəbcə göstər</button><button id="size">Böyük yazı</button></div>
+  <h2>Hissələr</h2><div id="list"></div>
+</div></div>
+
+<script>
+{
+const PA='اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا وَنَبِيِّنَا مُحَمَّدٍ صَلَاةً';
+const PL='Allâhummə salli ’alâ seyyidinâ və nəbiyyinâ Muhəmmədin salâtən';
+const PM='Allahım! Ağamız və Peyğəmbərimiz Muhəmmədə elə bir salavat göndər ki, onunla';
+// «#» hissə adı, «=» sabit başlanğıcı olmayan kart, qalanı salavat: ərəbcə|oxunuş|məna
+const RAW=`#Giriş
+=بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ|Bismillâhir-rahmânir-rahîm|Rəhman və Rəhim olan Allahın adı ilə.
+=اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلٰى رَسُولِنَا مُحَمَّدٍ وَعَلٰى اٰلِهِ وَأَصْحَابِهِ أَجْمَعِينَ|Əlhəmdu lillâhi rabbil-’âləmîn, vəs-salâtu vəs-səlâmu ’alâ rasûlinâ Muhəmmədin və ’alâ âlihî və əshâbihî əcmə’în|Həmd aləmlərin Rəbbi Allaha məxsusdur. Salat və salam Rəsulumuz Muhəmmədə, onun ailəsinə və bütün səhabələrinə olsun.
+=نَحْمَدُهُ وَنُصَلِّي عَلٰى رَسُولِهِ الْكَرِيمِ|Nəhməduhû və nusallî ’alâ rasûlihil-kərîm|Ona həmd edir, kərəmli Rəsuluna salavat gətiririk.
+#Dua və iman
+تَقْبَلُ بِهَا دُعَاءَنَا|təqbəlu bihâ du’âənâ|duamızı qəbul edəsən.
+تَسْمَعُ بِهَا اسْتِغَاثَتَنَا وَنِدَاءَنَا|təsmə’u bihəstiğâsətənâ və nidâənâ|imdad istəyimizi və nidamızı eşidəsən.
+تُسَلِّمُ بِهَا إِيمَانَنَا|tusəllimu bihâ îmânənâ|imanımızı salamat saxlayasan.
+تُقَوِّي بِهَا إِيقَانَنَا|tuqavvî bihâ îqânənâ|yəqinliyimizi gücləndirəsən.
+تَغْفِرُ بِهَا ذُنُوبَنَا|təğfiru bihâ zunûbənâ|günahlarımızı bağışlayasan.
+تَسْتُرُ بِهَا عُيُوبَنَا|təsturu bihâ ’uyûbənâ|eyiblərimizi örtəsən.
+تَحْفَظُنَا بِهَا مِنِ اكْتِسَابِ السَّيِّئَاتِ|təhfəzunâ bihâ miniktisâbis-seyyiât|bizi günah qazanmaqdan qoruyasan.
+تُوَفِّقُنَا بِهَا لِعَمَلِ الصَّالِحَاتِ|tuvəffiqunâ bihâ li-’aməlis-sâlihât|bizi saleh əməllərə müvəffəq edəsən.
+تُفْلِحُ بِهَا عَمَّا يُرْدِينَا|tuflihu bihâ ’ammâ yurdînâ|bizi həlaka aparan şeylərdən qurtarasan.
+تَكْسِبُ بِهَا مَا يُنْجِينَا|təksibu bihâ mâ yuncînâ|bizə nicat verən şeyləri qazandırasan.
+تُجَنِّبُ بِهَا عَنَّا الشَّرَّ كُلَّهُ|tucənnibu bihâ ’annəş-şərra kulləh|bütün şəri bizdən uzaq edəsən.
+تَمْنَحُنَا بِهَا الْخَيْرَ كُلَّهُ|təmnəhunâ bihəl-xayra kulləh|bütün xeyri bizə bəxş edəsən.
+#Əxlaq və əməl
+تُحَسِّنُ بِهَا أَخْلَاقَنَا|tuhassinu bihâ əxlâqanâ|əxlaqımızı gözəlləşdirəsən.
+تُصْلِحُ بِهَا أَحْوَالَنَا|tuslihu bihâ əhvâlənâ|hallarımızı düzəldəsən.
+تَعْصِمُنَا بِهَا عَنِ الْمَعْصِيَةِ وَالْغَوَايَةِ|tə’simunâ bihâ ’anil-mə’siyəti vəl-ğavâyəh|bizi üsyandan və azğınlıqdan qoruyasan.
+تَرْزُقُنَا بِهَا اتِّبَاعَ السُّنَّةِ وَالْجَمَاعَةِ|tərzuqunâ bihət-tibâ’as-sunnəti vəl-cəmâ’ah|sünnəyə və camaata tabe olmağı bizə nəsib edəsən.
+تُبْعِدُنَا بِهَا اقْتِرَانَ الْآفَاتِ|tub’idunâ bihəqtirânəl-âfât|bizi bəlalarla qarşılaşmaqdan uzaq edəsən.
+تَكْلَؤُنَا بِهَا عَنِ الزَّلَّاتِ وَالْهَفَوَاتِ|təklə’unâ bihâ ’aniz-zəllâti vəl-həfəvât|bizi büdrəmələrdən və xətalardan qoruyasan.
+تُحَصِّلُ بِهَا اٰمَالَنَا|tuhassilu bihâ âmâlənâ|ümidlərimizi hasil edəsən.
+تُخَلِّصُ بِهَا لَكَ أَعْمَالَنَا|tuxallisu bihâ ləkə ə’mâlənâ|əməllərimizi yalnız Sənin üçün xalis edəsən.
+تَجْعَلُ بِهَا التَّقْوٰى زَادَنَا|təc’alu bihət-taqvâ zâdənâ|təqvanı azuqəmiz edəsən.
+تَزِيدُ بِهَا فِي دِينِكَ اجْتِهَادَنَا|təzîdu bihâ fî dînikəctihâdənâ|dinində səyimizi artırasan.
+#İbadət və niyyət
+تَرْزُقُنَا بِهَا الْاِسْتِقَامَةَ فِي طَاعَتِكَ|tərzuqunâ bihəl-istiqâmətə fî tâ’atik|Sənə itaətdə sabitqədəmliyi bizə nəsib edəsən.
+تَمْنَحُنَا بِهَا الْأُنْسَ بِعِبَادَتِكَ|təmnəhunâ bihəl-unsə bi-’ibâdətik|ibadətinlə ünsiyyəti bizə bəxş edəsən.
+تُحَسِّنُ بِهَا نِيَّتَنَا|tuhassinu bihâ niyyətənâ|niyyətimizi gözəlləşdirəsən.
+تُحَسِّنُ بِهَا إِخْلَاصَنَا|tuhassinu bihâ ixlâsanâ|ixlasımızı gözəlləşdirəsən.
+تَمْنَحُنَا بِهَا أُمْنِيَّتَنَا|təmnəhunâ bihâ umniyyətənâ|arzumuzu bizə bəxş edəsən.
+تُجِيرُنَا بِهَا مِنْ شَرِّ الْإِنْسِ وَالْجَانِّ|tucîrunâ bihâ min şərril-insi vəl-cânn|bizi insanların və cinlərin şərindən hifz edəsən.
+تُعِيذُنَا بِهَا مِنْ شَرِّ النَّفْسِ وَالشَّيْطَانِ|tu’îzunâ bihâ min şərrin-nəfsi vəş-şeytân|bizi nəfsin və şeytanın şərindən qoruyasan.
+تَحْفَظُنَا بِهَا مِنَ الذِّلَّةِ وَالْقِلَّةِ|təhfəzunâ bihâ minəz-zilləti vəl-qilləh|bizi zillətdən və yoxluqdan qoruyasan.
+تُعِيذُنَا بِهَا مِنَ الْقَسْوَةِ وَالْغَفْلَةِ|tu’îzunâ bihâ minəl-qasvəti vəl-ğafləh|bizi qəlb sərtliyindən və qəflətdən qoruyasan.
+تَحْفَظُنَا بِهَا عَمَّا يَشْغَلُنَا عَنْكَ|təhfəzunâ bihâ ’ammâ yəşğalunâ ’ank|bizi Səndən yayındıran şeylərdən qoruyasan.
+تُوَفِّقُنَا بِهَا لِمَا يُقَرِّبُنَا مِنْكَ|tuvəffiqunâ bihâ limâ yuqarribunâ mink|bizi Sənə yaxınlaşdıran şeylərə müvəffəq edəsən.
+#Ruzi və rahatlıq
+تَجْعَلُ بِهَا سَعْيَنَا مَشْكُورًا وَعَمَلَنَا مَقْبُولًا|təc’alu bihâ sə’yənâ məşkûran və ’aməlanâ maqbûlâ|səyimizi təqdirə layiq, əməlimizi məqbul edəsən.
+تَمْنَحُنَا بِهَا عِزًّا وَقُبُولًا|təmnəhunâ bihâ ’izzən və qubûlâ|bizə izzət və qəbul bəxş edəsən.
+تَقْطَعُ بِهَا عَمَّنْ سِوَاكَ احْتِيَاجَنَا|taqta’u bihâ ’ammən sivâkəhtiyâcənâ|Səndən başqasına ehtiyacımızı kəsəsən.
+تُدِيمُ بِهَا بِنَعْمَائِكَ ابْتِهَاجَنَا|tudîmu bihâ bi-nə’mâikəbtihâcənâ|nemətlərinlə sevincimizi davamlı edəsən.
+تَكُونُ بِهَا فِي جَمِيعِ أُمُورِنَا وَكِيلًا|təkûnu bihâ fî cəmî’i umûrinâ vəkîlâ|bütün işlərimizdə vəkilimiz olasan.
+تَكُونُ بِهَا لِقَضَاءِ حَوَائِجِنَا كَفِيلًا|təkûnu bihâ li-qadâi havâicinâ kəfîlâ|ehtiyaclarımızın yerinə yetməsinə kəfil olasan.
+تُعِيذُنَا بِهَا مِنْ جَمِيعِ الْبَلَايَا|tu’îzunâ bihâ min cəmî’il-bəlâyâ|bizi bütün bəlalardan qoruyasan.
+تَمْنَحُنَا بِهَا جَزِيلَ الْعَطَايَا|təmnəhunâ bihâ cəzîləl-’atâyâ|bizə bol ehsanlar bəxş edəsən.
+تَرْزُقُنَا بِهَا عَيْشَ الرُّغَدَاءِ|tərzuqunâ bihâ ’ayşər-ruğadâ’|bolluq içində yaşayanların həyatını bizə nəsib edəsən.
+تَمْنَحُنَا بِهَا عَيْشَ السُّعَدَاءِ|təmnəhunâ bihâ ’ayşəs-su’adâ’|xoşbəxtlərin həyatını bizə bəxş edəsən.
+تُسَهِّلُ بِهَا عَلَيْنَا جَمِيعَ الْأُمُورِ|tusəhhilu bihâ ’aleynâ cəmî’al-umûr|bütün işləri bizə asanlaşdırasan.
+تُدِيمُ بِهَا بَرْدَ الْعَيْشِ وَالسُّرُورِ|tudîmu bihâ bərdəl-’ayşi vəs-surûr|həyatın rahatlığını və sevincini davamlı edəsən.
+تُبَارِكُ فِيهَا فِيمَا أَعْطَيْتَنَا|tubâriku fîhâ fîmâ ə’taytənâ|bizə verdiklərinə bərəkət qatasan.
+تَمْنَحُنَا بِهَا الرِّضَاءَ بِمَا اٰتَيْتَنَا|təmnəhunâ bihər-ridâə bimâ âteytənâ|verdiklərinə razı olmağı bizə bəxş edəsən.
+#Qəlb və nəfs
+تُزَكِّي بِهَا عَنِ الْهَوٰى نُفُوسَنَا|tuzəkkî bihâ ’anil-həvâ nufûsənâ|nəfslərimizi həvəsdən təmizləyəsən.
+تُطَهِّرُ بِهَا عَمَّنْ سِوَاكَ قُلُوبَنَا|tutahhiru bihâ ’ammən sivâkə qulûbənâ|qəlblərimizi Səndən qeyrisindən paklayasan.
+تُصَغِّرُ بِهَا الدُّنْيَا فِي عُيُونِنَا|tusağğiru bihəd-dunyâ fî ’uyûninâ|dünyanı gözümüzdə kiçildəsən.
+تُعَظِّمُ بِهَا جَلَالَكَ فِي قُلُوبِنَا|tu’azzimu bihâ cəlâləkə fî qulûbinâ|cəlalını qəlblərimizdə ucaldasan.
+تُرْضِينَا بِهَا بِقَضَائِكَ|turdînâ bihâ bi-qadâik|bizi qəza-qədərindən razı edəsən.
+تُوزِعُنَا بِهَا شُكْرَ نَعْمَائِكَ|tûzi’unâ bihâ şukra nə’mâik|nemətlərinə şükür etməyi bizə ilham edəsən.
+تُصَحِّحُ بِهَا تَوَكُّلَنَا وَاعْتِمَادَنَا عَلَيْكَ|tusahhihu bihâ təvəkkulənâ və’timâdənâ ’aleyk|Sənə təvəkkülümüzü və etimadımızı doğruldasan.
+تُحَقِّقُ بِهَا وُثُوقَنَا وَالْتِجَاءَنَا إِلَيْكَ|tuhaqqiqu bihâ vusûqanâ vəlticâənâ ileyk|Sənə güvənimizi və sığınmağımızı gerçək edəsən.
+تُرْضِيكَ وَتُرْضِيهِ وَتَرْضٰى بِهَا عَنَّا|turdîkə və turdîhi və tərdâ bihâ ’annâ|həm Səni, həm onu razı salasan, bizdən də razı olasan.
+تُجِيرُنَا بِهَا مَا فَاتَ مِنَّا|tucîrunâ bihâ mâ fâtə minnâ|əldən verdiyimiz gözəllikləri bizə ehsan edəsən.
+تُعِيذُنَا بِهَا مِنَ الْعُجْبِ وَالرِّيَاءِ|tu’îzunâ bihâ minəl-’ucbi vər-riyâ’|bizi özünübəyənmədən və riyadan qoruyasan.
+تَحْفَظُنَا بِهَا مِنَ الْحَسَدِ وَالْكِبْرِيَاءِ|təhfəzunâ bihâ minəl-həsədi vəl-kibriyâ’|bizi həsəddən və təkəbbürdən qoruyasan.
+تُكَسِّرُ بِهَا شَهَوَاتِنَا|tukəssiru bihâ şəhəvâtinâ|şəhvətlərimizi qırasan.
+تُجْزِئُ بِهَا عَادَاتِنَا|tuczi’u bihâ ’âdâtinâ|pis vərdişlərimizi aradan qaldırasan.
+#Sevgi və ünsiyyət
+تَصْرِفُ بِهَا عَنِ الدُّنْيَا وَلَذَّاتِهَا قُلُوبَنَا|təsrifu bihâ ’anid-dunyâ və ləzzâtihâ qulûbənâ|qəlblərimizi dünyadan və ləzzətlərindən döndərəsən.
+تَجْمَعُ بِهَا فِي الْاِشْتِيَاقِ إِلَيْكَ هُمُومَنَا|təcmə’u bihâ fil-iştiyâqi ileykə humûmənâ|bütün dərdimizi Sənin həsrətində cəmləyəsən.
+تُوحِشُنَا بِهَا عَمَّنْ سِوَاكَ|tûhişunâ bihâ ’ammən sivâk|bizi Səndən qeyrisindən uzaqlaşdırasan.
+تُؤْنِسُنَا بِهَا بِقُرْبِ اٰلَائِكَ|tu’nisunâ bihâ bi-qurbi âlâik|bizi nemətlərinin yaxınlığı ilə ünsiyyətə qovuşdurasan.
+تُقِرُّ بِهَا فِي مُنَاجَاتِكَ عُيُونَنَا|tuqirru bihâ fî munâcâtikə ’uyûnənâ|Sənə münacatda gözümüzü aydın edəsən.
+تُحَسِّنُ بِهَا بِكَ ظُنُونَنَا|tuhassinu bihâ bikə zunûnənâ|Sənə olan zənnimizi gözəlləşdirəsən.
+تَشْرَحُ بِهَا بِمَعْرِفَتِكَ صُدُورَنَا|təşrahu bihâ bi-mə’rifətikə sudûranâ|Səni tanımaqla sinələrimizi genişləndirəsən.
+تُدِيمُ بِهَا فِي ذِكْرِكَ وَفِكْرِكَ سُرُورَنَا|tudîmu bihâ fî zikrikə və fikrikə surûranâ|zikrində və təfəkküründə sevincimizi davamlı edəsən.
+تَرْفَعُ بِهَا عَنْ قُلُوبِنَا الْحُجُبَ وَالْأَسْتَارَ|tərfə’u bihâ ’an qulûbinəl-hucubə vəl-əstâr|qəlblərimizdən hicabları və pərdələri qaldırasan.
+تَمْنَحُنَا بِهَا شُهُودَكَ فِي جَمِيعِ الْاٰثَارِ|təmnəhunâ bihâ şuhûdəkə fî cəmî’il-âsâr|bütün əsərlərində Səni müşahidə etməyi bizə bəxş edəsən.
+تَقْطَعُ بِهَا حَدِيثَ نُفُوسِنَا بِإِعْلَامِكَ|taqta’u bihâ hadîsə nufûsinâ bi-i’lâmik|bildirişinlə nəfsimizin daxili söhbətini kəsəsən.
+تُبَدِّلُ بِهَا هَوَاجِسَ قُلُوبِنَا بِإِلْهَامِكَ|tubəddilu bihâ həvâcisə qulûbinâ bi-ilhâmik|qəlbimizin vəsvəsələrini ilhamınla əvəz edəsən.
+#Haqqa yol
+تُفِيضُ بِهَا عَلَيْنَا جَذَبَاتِكَ|tufîdu bihâ ’aleynâ cəzəbâtik|Sənə çəkən cazibəni üzərimizə yağdırasan.
+تَشْمَلُنَا بِهَا بِنَفَحَاتِكَ|təşməlunâ bihâ bi-nəfəhâtik|bizi rəhmət nəfəslərinlə bürüyəsən.
+تُحِلُّنَا بِهَا مَنَازِلَ السَّائِرِينَ إِلَيْكَ|tuhillunâ bihâ mənâziləs-sâirînə ileyk|bizi Sənə doğru yol gedənlərin mənzillərinə çatdırasan.
+تَرْفَعُ بِهَا مَنْزِلَتَنَا وَمَكَانَتَنَا لَدَيْكَ|tərfə’u bihâ mənzilətənâ və məkânətənâ lədeyk|Sənin yanında dərəcəmizi və məqamımızı ucaldasan.
+تَسْحَقُ بِهَا فِي إِرَادَتِكَ اٰمَالَنَا|təshaqu bihâ fî irâdətikə âmâlənâ|arzularımızı Sənin iradəndə əridəsən.
+تَمْحَقُ بِهَا فِي أَفْعَالِكَ أَفْعَالَنَا|təmhaqu bihâ fî əf’âlikə əf’âlənâ|işlərimizi Sənin işlərində itirəsən.
+تُفْنِي بِهَا فِي صِفَاتِكَ صِفَاتِنَا|tufnî bihâ fî sifâtikə sifâtinâ|sifətlərimizi Sənin sifətlərində fani edəsən.
+تَمْحُو بِهَا فِي ذَاتِكَ ذَوَاتِنَا|təmhû bihâ fî zâtikə zəvâtinâ|varlığımızı Sənin zatında məhv edəsən.
+تُحَقِّقُ بِهَا إِلَيْكَ لِقَاءَنَا|tuhaqqiqu bihâ ileykə liqâənâ|Sənə qovuşmağımızı gerçəkləşdirəsən.
+تُدِيمُ بِهَا بِتَوَاتُرِ أَنْوَارِكَ صَفَاءَنَا|tudîmu bihâ bi-təvâturi ənvârikə safâənâ|ardıcıl nurlarınla saflığımızı davamlı edəsən.
+تَسْلُكُنَا بِهَا مَسَالِكَ أَوْلِيَائِكَ|təslukunâ bihâ məsâlikə əvliyâik|bizi övliyalarının yolları ilə aparasan.
+تُرْوِينَا بِهَا مِنْ شَرَابِ أَصْفِيَائِكَ|turvînâ bihâ min şərâbi əsfiyâik|seçilmiş bəndələrinin içkisindən bizə doyunca içirəsən.
+تُوَصِّلُنَا بِهَا إِلَيْكَ|tuvassilunâ bihâ ileyk|bizi Sənə çatdırasan.
+تُدِيمُ بِهَا حُضُورَنَا إِلَيْكَ|tudîmu bihâ hudûranâ ileyk|hüzurunda olmağımızı davamlı edəsən.
+#Qəbir və axirət
+تُهَوِّنُ بِهَا عَلَيْنَا سَكَرَاتِ الْمَوْتِ وَغَمَرَاتِهِ|tuhəvvinu bihâ ’aleynâ səkərâtil-məvti və ğamərâtih|ölümün sıxıntılarını və ağrılarını bizə yüngülləşdirəsən.
+تُجِيرُنَا بِهَا مِنْ وَحْشَةِ الْقَبْرِ وَكُرْبَتِهِ|tucîrunâ bihâ min vəhşətil-qabri və kurbətih|bizi qəbrin yalqızlığından və sıxıntısından qoruyasan.
+تَمْلَأُ بِهَا قُبُورَنَا بِأَنْوَارِ الرَّحْمَةِ|təmləu bihâ qubûranâ bi-ənvârir-rahməh|qəbirlərimizi rəhmət nurları ilə doldurasan.
+تَجْعَلُ بِهَا قُبُورَنَا رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ|təc’alu bihâ qubûranâ ravdatən min riyâdil-cənnəh|qəbirlərimizi cənnət bağçalarından bir bağça edəsən.
+تَحْشُرُنَا بِهَا مَعَ النَّبِيِّينَ وَالصِّدِّيقِينَ|təhşurunâ bihâ mə’an-nəbiyyînə vəs-siddîqîn|bizi peyğəmbərlər və siddiqlərlə bir yerdə həşr edəsən.
+تَبْعَثُنَا بِهَا مَعَ الشُّهَدَاءِ وَالصَّالِحِينَ|təb’asunâ bihâ mə’aş-şuhədâi vəs-sâlihîn|bizi şəhidlər və salehlərlə bir yerdə dirildəsən.
+تَمْنَحُنَا بِهَا قُرْبَهُ وَشَفَاعَتَهُ|təmnəhunâ bihâ qurbəhû və şəfâ’atəh|onun yaxınlığını və şəfaətini bizə bəxş edəsən.
+تُفِيضُ بِهَا عَلَيْنَا بَرَكَاتِهِ|tufîdu bihâ ’aleynâ bərakâtih|onun bərəkətlərini üzərimizə yağdırasan.
+تَحْفَظُنَا بِهَا مِنْ كُلِّ سُوءٍ يَوْمَ الْقِيَامَةِ|təhfəzunâ bihâ min kulli sûin yəvməl-qiyâməh|qiyamət günü bizi hər pislikdən qoruyasan.
+تَشْمَلُنَا يَوْمَ الْجَزَاءِ بِالرَّحْمَةِ وَالْكَرَامَةِ|təşməlunâ yəvməl-cəzâi bir-rahməti vəl-kərâməh|cəza günü bizi rəhmət və kəramətlə bürüyəsən.
+تُثَقِّلُ بِهَا مِيزَانَنَا|tusəqqilu bihâ mîzânənâ|mizanımızı (yaxşılıq tərəzimizi) ağırlaşdırasan.
+تُثَبِّتُ بِهَا عَلَى الصِّرَاطِ أَقْدَامَنَا|tusəbbitu bihâ ’aləs-sirâti əqdâmənâ|Sirat üzərində ayaqlarımızı sabit edəsən.
+تُدْخِلُنَا بِهَا جَنَّاتِ النَّعِيمِ بِلَا حِسَابٍ|tudxilunâ bihâ cənnâtin-nə’îmi bilâ hisâb|bizi hesabsız Nəim cənnətlərinə daxil edəsən.
+تُبِيحُ لَنَا بِهَا النَّظَرَ إِلٰى وَجْهِكَ الْكَرِيمِ مَعَ الْأَحْبَابِ|tubîhu lənâ bihən-nəzara ilâ vəchikəl-kərîmi mə’al-əhbâb|sevdiklərimizlə birgə kərim üzünə baxmağa bizə izn verəsən.
+تَنْحَلُنَا بِهَا حُبَّ اٰلِهِ وَأَصْحَابِهِ أَجْمَعِينَ|tənhəlunâ bihâ hubbə âlihî və əshâbihî əcmə’în|onun ailəsinin və bütün səhabələrinin sevgisini bizə bağışlayasan.
+#Bağlanış duası
+=اَللّٰهُمَّ إِنَّا نَتَوَسَّلُ إِلَيْكَ بِسَيِّدِ الْمُرْسَلِينَ وَشَفِيعِ الْمُذْنِبِينَ نَبِيِّ الرَّحْمَةِ وَشَفِيعِ الْأُمَّةِ|Allâhummə innâ nətəvəssəlu ileykə bi-seyyidil-mursəlîn, və şəfî’il-muznibîn, nəbiyyir-rahməti və şəfî’il-umməh|Allahım! Rəsulların ağası, günahkarların şəfaətçisi, rəhmət Peyğəmbəri və ümmətin şəfaətçisi ilə Sənə təvəssül edirik.
+=اَللّٰهُمَّ بِحُرْمَتِهِ عِنْدَكَ وَبِقَدْرِهِ لَدَيْكَ نَسْأَلُكَ الْفَوْزَ عِنْدَ الْقَضَاءِ|Allâhummə bi-hurmətihî ’indəkə və bi-qadrihî lədeykə nəs’əlukəl-fəvzə ’indəl-qadâ’|Allahım! Onun Sənin yanındakı hörməti və dəyəri xatirinə Səndən hökm zamanı qurtuluş diləyirik,
+=وَنُزُلَ الشُّهَدَاءِ وَعَيْشَ السُّعَدَاءِ وَالنَّصْرَ عَلَى الْأَعْدَاءِ وَمُرَافَقَةَ الْأَنْبِيَاءِ|və nuzuləş-şuhədâ’, və ’ayşəs-su’adâ’, vən-nasra ’aləl-ə’dâ’, və murâfəqatəl-ənbiyâ’|şəhidlərin mənzilini, xoşbəxtlərin həyatını, düşmənlərə qarşı yardımı və peyğəmbərlərlə yoldaşlığı diləyirik.
+=وَنَحْنُ عِبَادُكَ الضُّعَفَاءُ، لَا نَعْبُدُ سِوَاكَ، وَلَا نَطْلُبُ إِذَا مَسَّنَا الضُّرُّ إِلَّا إِيَّاكَ|Və nəhnu ’ibâdukəd-du’afâ’, lâ nə’budu sivâk, və lâ natlubu izâ məssənəd-durru illâ iyyâk|Biz Sənin zəif qullarınıq. Səndən başqasına ibadət etmirik, bizə zərər toxunanda da yalnız Səndən istəyirik.
+=فَاٰمِنْ رَوْعَاتِنَا وَأَجِبْ دَعَوَاتِنَا وَاقْضِ حَاجَاتِنَا فَاغْفِرْ ذُنُوبَنَا وَاسْتُرْ عُيُوبَنَا|Fə-âmin rav’âtinâ, və əcib də’avâtinâ, vaqdi hâcâtinâ, fəğfir zunûbənâ, vəstur ’uyûbənâ|Qorxularımızı əminliyə çevir, dualarımıza cavab ver, hacətlərimizi yerinə yetir, günahlarımızı bağışla, eyiblərimizi ört.
+=يَا رَحِيمُ يَا كَرِيمُ يَا حَلِيمُ، وَارْحَمْنَا إِنَّكَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ وَبِالْإِجَابَةِ جَدِيرٌ، نِعْمَ الْمَوْلٰى وَنِعْمَ النَّصِيرُ|Yâ Rahîmu yâ Kərîmu yâ Halîm, vərhəmnâ, innəkə ’alâ kulli şey’in qadîr, və bil-icâbəti cədîr, ni’məl-məvlâ və ni’mən-nasîr|Ey Rəhim, ey Kərim, ey Həlim! Bizə rəhm et. Sən hər şeyə qadirsən, duaya cavab verməyə layiqsən. Nə gözəl Mövla, nə gözəl yardımçısan!
+=يَا عَلِيُّ يَا عَظِيمُ يَا عَلِيمُ يَا حَكِيمُ، اَللّٰهُمَّ إِنَّا عَبِيدُكَ وَجُنْدٌ مِنْ جُنُودِكَ|Yâ ’Aliyyu yâ ’Azîmu yâ ’Alîmu yâ Hakîm, Allâhummə innâ ’abîdukə və cundun min cunûdik|Ey uca, ey əzəmətli, ey hər şeyi bilən, ey hikmət sahibi! Allahım, biz Sənin qullarınıq, ordularından bir orduyuq.
+=مُتَعَلِّقُونَ بِجَنَابِ نَبِيِّكَ، مُتَشَفِّعُونَ إِلَيْكَ بِحَبِيبِكَ، يَا رَبَّ الْعَالَمِينَ وَيَا أَرْحَمَ الرَّاحِمِينَ|Mutə’alliqûnə bi-cənâbi nəbiyyik, mutəşəffi’ûnə ileykə bi-habîbik, yâ rabbəl-’âləmînə və yâ ərhamər-râhimîn|Peyğəmbərinin dərgahına bağlıyıq, həbibini Sənə şəfaətçi gətiririk, ey aləmlərin Rəbbi, ey rəhm edənlərin ən rəhimlisi!
+=وَصَلَّى اللهُ عَلٰى سَيِّدِنَا وَنَبِيِّنَا مُحَمَّدٍ خَاتَمِ النَّبِيِّينَ وَإِمَامِ الْمُرْسَلِينَ، وَارْضَ عَنْ اٰلِهِ وَصَحْبِهِ أَجْمَعِينَ|Və sallallâhu ’alâ seyyidinâ və nəbiyyinâ Muhəmmədin xâtəmin-nəbiyyînə və imâmil-mursəlîn, vərda ’an âlihî və sahbihî əcmə’în|Allahın salavatı ağamız və Peyğəmbərimiz, nəbilərin sonuncusu və rəsulların imamı Muhəmmədə olsun. Onun ailəsindən və bütün səhabələrindən razı ol.
+=سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ|Subhânə rabbikə rabbil-’izzəti ’ammâ yasifûn, və səlâmun ’aləl-mursəlîn, vəl-həmdu lillâhi rabbil-’âləmîn|İzzət sahibi olan Rəbbin onların vəsf etdiklərindən pakdır. Rəsullara salam olsun! Həmd aləmlərin Rəbbi Allaha məxsusdur. (Saffat, 180–182)`;
+
+const S=[],C=[];
+for(const l of RAW.split('\n')){
+  if(l[0]==='#'){S.push({t:l.slice(1),a:C.length});continue}
+  const f=l[0]==='=',[a,b,m]=(f?l.slice(1):l).split('|');
+  C.push({a,b,m,f,s:S.length-1});
+}
+S.forEach((s,i)=>s.n=(S[i+1]?S[i+1].a:C.length)-s.a);
+const N=C.length,$=i=>document.getElementById(i),K='iksir-azam';
+let st={i:0,v:1,ar:1,z:1,done:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
+if(!st.k){if(st.i>48)st.i++;st.k=2} // 2-ci variantda 50-ci kart əlavə olundu
+st.i=Math.min(Math.max(st.i|0,0),N-1);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+let auto=false,timer,wake=0;
+const words=t=>t.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const level=p=>$('sea').style.transform=`translateY(${94-94*p}%)`;
+
+function show(dir){
+  clearTimeout(timer);
+  const c=C[st.i],s=S[c.s],k=st.i-s.a,g=$('stage');
+  g.querySelectorAll('.out').forEach(e=>e.remove());
+  const old=g.querySelector('.card');
+  if(old){ if(dir>0){old.className+=' out';old.classList.remove('in','back');setTimeout(()=>old.remove(),450)} else old.remove() }
+  const d=document.createElement('div');
+  d.className='card '+(dir<0?'back':'in')+(c.f?' long':'');
+  d.innerHTML=`<div><p class="ar" dir="rtl" lang="ar">${c.f?'':PA+' '}<b>${c.a}</b></p><p class="la">${c.f?'':words(PL)}<strong>${words(c.b)}</strong></p><p class="az">${c.f?'':`<em>${PM}</em>`}${c.m}</p></div>`;
+  g.append(d);
+  $('sec').textContent=s.t;
+  $('num').textContent=`${st.i+1} / ${N}`;
+  $('dots').innerHTML=Array.from({length:s.n},(_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('');
+  $('prev').disabled=!st.i;
+  $('next').textContent=st.i===N-1?'Amin, bitir':'Oxudum';
+  level((st.i+1)/N);save();
+  if(auto)run(d);
+}
+function run(d){
+  const w=[...d.querySelectorAll('.la span')],ms=[115,80,56][st.v];let j=0;
+  const step=()=>{
+    if(j<w.length){const e=w[j++];e.classList.add('r');
+      const c=d,b=e.getBoundingClientRect(),q=c.getBoundingClientRect();if(b.bottom>q.bottom)e.scrollIntoView({block:'center'});
+      timer=setTimeout(step,Math.max(260,e.textContent.length*ms))}
+    else timer=setTimeout(()=>move(1),900);
+  };
+  timer=setTimeout(step,500);
+}
+function setAuto(v){auto=v;clearTimeout(timer);$('auto').setAttribute('aria-pressed',v);$('auto').textContent=v?'Dayandır':'Avto';$('read').classList.toggle('auto',v)}
+function move(d){
+  if(d>0&&st.i===N-1)return finish();
+  if(d<0&&!st.i)return;
+  st.i+=d;show(d);
+}
+function finish(){setAuto(false);st.i=0;st.done++;save();home(true)}
+function home(end){
+  $('read').hidden=true;$('start').hidden=false;level(end?1:st.i/N);
+  document.querySelector('h1').textContent=end?'Allah qəbul etsin':'Salavat-ı İksir-i Azam';
+  $('go').textContent=end?'Yenidən oxu':st.i?`Davam et (${st.i+1} / ${N})`:'Başla';
+  $('zero').hidden=!st.i;
+  $('info').textContent=(st.done?`Tamamlanan oxunuş: ${st.done}. `:'')+`${N} qısa kart, ${S.length} hissə. â, î, û uzun oxunur; ’ boğazdan gələn «ayn» və ya qısa fasilədir. Qaldığın yer bu telefonda yadda qalır.`;
+}
+function read(){$('start').hidden=true;$('read').hidden=false;show(1)}
+function look(){$('read').classList.toggle('noar',!st.ar);document.body.style.setProperty('--z',st.z);$('arab').setAttribute('aria-pressed',!!st.ar);$('size').setAttribute('aria-pressed',st.z>1);
+  $('speed').innerHTML=['Yavaş','Orta','Sürətli'].map((t,i)=>`<button data-v="${i}" aria-pressed="${st.v===i}">${t}</button>`).join('')}
+$('go').onclick=read;
+$('zero').onclick=()=>{st.i=0;read()};
+$('next').onclick=()=>move(1);
+$('prev').onclick=()=>move(-1);
+$('auto').onclick=()=>{setAuto(!auto);if(auto)show(0)};
+let y0=0,x0=0;
+$('stage').addEventListener('pointerdown',e=>{y0=e.clientY;x0=e.clientX});
+$('stage').addEventListener('click',e=>{if(Math.hypot(e.clientY-y0,e.clientX-x0)<12)move(1)});
+$('stage').addEventListener('pointerup',e=>{const x=e.clientX-x0;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(e.clientY-y0))move(x<0?1:-1)});
+addEventListener('keydown',e=>{if($('read').hidden||!$('menu').hidden||e.target.closest('button'))return;
+  if([' ','ArrowRight','ArrowDown','Enter'].includes(e.key)){e.preventDefault();move(1)}if(['ArrowLeft','ArrowUp'].includes(e.key))move(-1)});
+$('open').onclick=()=>{setAuto(false);look();
+  $('list').innerHTML=S.map((s,i)=>`<button data-i="${s.a}" aria-pressed="${C[st.i].s===i}">${s.t}<span>${s.n} kart</span></button>`).join('');$('menu').hidden=false;$('close').focus()};
+$('close').onclick=()=>{$('menu').hidden=true;show(0)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){st.i=+b.dataset.i;$('menu').hidden=true;show(0)}};
+$('speed').onclick=e=>{const b=e.target.closest('button');if(b){st.v=+b.dataset.v;save();look()}};
+$('arab').onclick=()=>{st.ar=st.ar?0:1;save();look()};
+$('size').onclick=()=>{st.z=st.z>1?1:1.2;save();look()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)setAuto(false)});
+look();home(false);
+}
+</script>
+</body>
+</html>
